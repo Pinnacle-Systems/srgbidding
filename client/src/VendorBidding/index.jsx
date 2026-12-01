@@ -4,46 +4,18 @@ import {
   BiddingAuthProvider,
 } from "./context/BiddingAuthContext";
 import BiddingLayout from "./layouts/BiddingLayout";
-
-// Current existing components (Acting as Admin/Management views for now)
-import Dashboard from "./Dashboard";
-import Bids from "./BidsReports";
-import CreateBid from "./CreateBid";
+import VendorAllocatedItems from "./pages/VendorAllocatedItems";
+import VendorDashboard from "./pages/VendorDashboard";
 import BiddingCommunicationsPage from "./pages/Communications";
-import VendorPortal from "./VendorPortal";
 
 function BiddingAppContent() {
   const [currentView, setCurrentView] = useState("dashboard");
-  const [editingBidId, setEditingBidId] = useState(null);
   const [selectedBidIdForComms, setSelectedBidIdForComms] = useState(null);
   const { role } = useBiddingAuth();
 
   const renderView = () => {
-    if (role === "Admin") {
+    if (role === "Vendor") {
       switch (currentView) {
-        case "dashboard":
-          return <Dashboard />;
-        case "bids":
-          return (
-            <Bids
-              setCurrentView={setCurrentView}
-              setEditingBidId={setEditingBidId}
-              onOpenCommunications={(bidId) => {
-                setSelectedBidIdForComms(bidId);
-                setCurrentView("communications");
-              }}
-            />
-          );
-        case "create":
-          return (
-            <CreateBid
-              editingBidId={editingBidId}
-              onBackToBids={() => {
-                setEditingBidId(null);
-                setCurrentView("bids");
-              }}
-            />
-          );
         case "communications":
           return (
             <BiddingCommunicationsPage
@@ -51,25 +23,16 @@ function BiddingAppContent() {
               onBackToBids={() => setCurrentView("bids")}
             />
           );
-        case "compare":
-          return (
-            <div className="p-8">
-              <h1 className="text-2xl font-bold">
-                Quote Comparison Placeholder
-              </h1>
-            </div>
-          );
+        case "bids":
+          return <VendorAllocatedItems />;
+        case "dashboard":
         default:
-          return <Dashboard />;
+          return (
+            <VendorDashboard
+              onNavigateToBids={() => setCurrentView("bids")}
+            />
+          );
       }
-    }
-
-    if (role === "Vendor") {
-      return (
-        <VendorPortal
-          initialView={currentView === "workspace" ? "workspace" : "bids"}
-        />
-      );
     }
 
     return (
