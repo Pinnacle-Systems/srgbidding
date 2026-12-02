@@ -171,11 +171,11 @@ export default function Form() {
       setBranches(
         data
           ? data?.UserOnBranch.map((branch) => {
-              return {
-                value: branch.branchId,
-                label: branch.Branch.branchName,
-              };
-            })
+            return {
+              value: branch.branchId,
+              label: branch.Branch.branchName,
+            };
+          })
           : [],
       );
 
@@ -190,7 +190,7 @@ export default function Form() {
   );
 
   useEffect(() => {
-    syncFormWithDb(singleData?.data);
+    syncFormWithDb(id ? singleData?.data : undefined);
   }, [isSingleFetching, isSingleLoading, id, syncFormWithDb, singleData]);
 
   const data = {
@@ -275,12 +275,14 @@ export default function Form() {
   };
 
   const onNew = () => {
+    console.log("Hitttttttt")
     setId("");
     setReadOnly(false);
     setForm(true);
     setSearchValue("");
     setPartyType("");
     setPartyId("");
+    syncFormWithDb("")
   };
 
   function onDataClick(id) {
@@ -338,7 +340,7 @@ export default function Form() {
                   className="grid grid-cols-1 md:grid-cols-2 gap-4 my-2"
                   autoComplete="chrome-off"
                 >
-                  <div className="relative z-[100]">
+                  <div className="relative z-[30]">
                     <TextInput
                       name="Username"
                       type="normal"
@@ -349,7 +351,7 @@ export default function Form() {
                     />
                   </div>
                   {!id ? (
-                    <div className="relative z-[95]">
+                    <div className="relative z-[28]">
                       <TextInput
                         name="Password"
                         type="password"
@@ -362,7 +364,7 @@ export default function Form() {
                   ) : (
                     ""
                   )}
-                  <div className="relative z-[90]">
+                  <div className="relative z-[26]">
                     <DropdownInput
                       name="Party Type"
                       options={partyTypeOptions}
@@ -375,7 +377,7 @@ export default function Form() {
                       clear={true}
                     />
                   </div>
-                  <div className="relative z-[85]">
+                  <div className="relative z-[24]">
                     <DropdownInput
                       name="Party"
                       options={partyOptions}
@@ -386,7 +388,7 @@ export default function Form() {
                       clear={true}
                     />
                   </div>
-                  <div className="relative z-[70]">
+                  <div className="relative z-[20]">
                     <DropdownInput
                       name="Role"
                       options={dropDownListObject(
@@ -400,18 +402,18 @@ export default function Form() {
                       readOnly={readOnly}
                     />
                   </div>
-                  <div className="relative z-[80]">
+                  <div className="relative z-[22]">
                     <DropdownInput
                       name="Employee"
                       options={
                         !employeeList
                           ? []
                           : employeeList?.data.map((employee) => {
-                              return {
-                                show: `${employee.regNo}/${employee.name}/${employee.EmployeeCategory?.name}`,
-                                value: employee.id,
-                              };
-                            })
+                            return {
+                              show: `${employee.regNo}/${employee.name}/${employee.EmployeeCategory?.name}`,
+                              value: employee.id,
+                            };
+                          })
                       }
                       value={employee}
                       setValue={setEmployee}
@@ -421,7 +423,7 @@ export default function Form() {
                     />
                   </div>
 
-                  <div className="relative z-[60]">
+                  <div className="relative z-[18]">
                     <MultiSelectDropdown
                       readOnly={readOnly}
                       name="Branch"
@@ -434,7 +436,7 @@ export default function Form() {
                       )}
                     />
                   </div>
-                  {/* <div className="relative z-[50]">
+                  {/* <div className="relative z-[16]">
                     <MultiSelectDropdown
                       readOnly={readOnly || isVendorRole}
                       disabled={readOnly || isVendorRole}
@@ -444,7 +446,7 @@ export default function Form() {
                       options={indentCategoryOptions}
                     />
                   </div>
-                  <div className="relative z-[40]">
+                  <div className="relative z-[14]">
                     <MultiSelectDropdown
                       readOnly={readOnly || isVendorRole}
                       disabled={readOnly || isVendorRole}
@@ -454,7 +456,7 @@ export default function Form() {
                       options={indentCategoryOptions}
                     />
                   </div> */}
-                  <div className="relative z-[30]">
+                  <div className="relative z-[12]">
                     <CheckBox
                       name="Active"
                       value={active}

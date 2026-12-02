@@ -388,3 +388,45 @@ label {
     @apply font-['Inter'] font-normal text-[11px];
   }
 }
+/* ------------------------------------------------------------------
+   Bidding data tables (add class "bid-table" to the <table>).
+   One font size for every header, cell, input, select, button and
+   dropdown value. Sizes are forced; text colours use :where() (zero
+   specificity) so a cell's own text-* class can still pick its colour.
+   ------------------------------------------------------------------ */
+.bid-table {
+  --bid-table-font-size: 12px;
+  --bid-table-head-font-size: 11px;
+  --bid-table-text: #1e293b;
+  --bid-table-line-height: 1.35;
+}
+
+.bid-table thead th {
+  font-size: var(--bid-table-head-font-size) !important;
+  font-weight: 600;
+  line-height: var(--bid-table-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;
+  white-space: nowrap; /* every header label stays on one line; the column widens to fit */
+}
+
+.bid-table tbody td,
+.bid-table tbody td :where(div, span, p, a, button, label, li, input, select, textarea) {
+  font-size: var(--bid-table-font-size) !important;
+  line-height: var(--bid-table-line-height);
+}
+
+:where(.bid-table tbody td) {
+  color: var(--bid-table-text);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.bid-table tbody td input, .bid-table tbody td select, .bid-table tbody td textarea) {
+  font-weight: 400;
+  color: var(--bid-table-text);
+}
+
+:where(.bid-table tbody td input, .bid-table tbody td textarea)::placeholder {
+  color: #94a3b8;
+}

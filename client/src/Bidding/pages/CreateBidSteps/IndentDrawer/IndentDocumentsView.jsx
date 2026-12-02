@@ -174,7 +174,7 @@ export default function IndentDocumentsView({
         <div>
           <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
             <span>Documents for</span>
-            <span className="text-teal-700 font-bold underline decoration-teal-300">
+            <span className="text-[#2159E2] font-bold underline decoration-[#9DB8F1]">
               {isCommonSelected ? 'All Vendors (Common Specs)' : (activeVendor?.name || activeVendor?.label)}
             </span>
           </h4>
@@ -197,7 +197,7 @@ export default function IndentDocumentsView({
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
             isUploading
               ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-              : 'bg-teal-600 hover:bg-teal-700 text-white'
+              : 'bg-[#2159E2] hover:bg-[#2159E2] text-white'
           }`}
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -213,10 +213,10 @@ export default function IndentDocumentsView({
 
       {/* Upload / Replace Document Form Accordion */}
       {isUploading && (
-        <form onSubmit={handleSaveDocument} className="p-4 bg-white border-2 border-teal-500/40 rounded-xl shadow-md space-y-3 animate-in fade-in duration-200">
+        <form onSubmit={handleSaveDocument} className="p-4 bg-white border-2 border-[#2159E2]/40 rounded-xl shadow-md space-y-3 animate-in fade-in duration-200">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4 text-[#2159E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
               <span>{editingDocId ? 'Replace / Update Document Version' : 'Upload New Document'}</span>
@@ -235,7 +235,7 @@ export default function IndentDocumentsView({
                 value={docFormData.title}
                 onChange={e => setDocFormData({ ...docFormData, title: e.target.value })}
                 placeholder="e.g. Technical Data Sheet (TDS)"
-                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#2159E2] focus:outline-none"
               />
             </div>
 
@@ -246,7 +246,7 @@ export default function IndentDocumentsView({
               <select
                 value={docFormData.category}
                 onChange={e => setDocFormData({ ...docFormData, category: e.target.value })}
-                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none bg-white"
+                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#2159E2] focus:outline-none bg-white"
               >
                 <option value="TDS">Technical Data Sheet (TDS)</option>
                 <option value="Compliance">Compliance & Certificate</option>
@@ -268,7 +268,7 @@ export default function IndentDocumentsView({
                 value={docFormData.version}
                 onChange={e => setDocFormData({ ...docFormData, version: e.target.value })}
                 placeholder="e.g. 2.0"
-                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#2159E2] focus:outline-none"
               />
             </div>
 
@@ -279,7 +279,7 @@ export default function IndentDocumentsView({
               <select
                 value={docFormData.status}
                 onChange={e => setDocFormData({ ...docFormData, status: e.target.value })}
-                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none bg-white"
+                className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#2159E2] focus:outline-none bg-white"
               >
                 <option value="Up to Date">Up to Date</option>
                 <option value="Under Review">Under Review</option>
@@ -305,7 +305,7 @@ export default function IndentDocumentsView({
                       });
                     }
                   }}
-                  className="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer"
+                  className="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#F3F7FE] file:text-[#2159E2] hover:file:bg-[#E4ECFD] cursor-pointer"
                 />
               </div>
             </div>
@@ -320,7 +320,7 @@ export default function IndentDocumentsView({
               value={docFormData.notes}
               onChange={e => setDocFormData({ ...docFormData, notes: e.target.value })}
               placeholder="e.g. Count tolerance adjusted to ±1.5% as requested by quality dept."
-              className="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none resize-none"
+              className="w-full p-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#2159E2] focus:outline-none resize-none"
             />
           </div>
 
@@ -334,7 +334,7 @@ export default function IndentDocumentsView({
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold bg-[#2159E2] hover:bg-[#2159E2] text-white rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -348,7 +348,7 @@ export default function IndentDocumentsView({
       {/* Documents List */}
       {activeDocuments.length === 0 ? (
         <div className="p-8 text-center bg-white rounded-xl border border-dashed border-slate-300 space-y-3">
-          <div className="w-12 h-12 mx-auto rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+          <div className="w-12 h-12 mx-auto rounded-full bg-[#F3F7FE] flex items-center justify-center text-[#2159E2]">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
@@ -362,7 +362,7 @@ export default function IndentDocumentsView({
           <button
             type="button"
             onClick={handleStartUpload}
-            className="px-3.5 py-1.5 bg-teal-600 text-white text-xs font-semibold rounded-lg hover:bg-teal-700 shadow-sm transition-colors"
+            className="px-3.5 py-1.5 bg-[#2159E2] text-white text-xs font-semibold rounded-lg hover:bg-[#2159E2] shadow-sm transition-colors"
           >
             + Upload First Document
           </button>
@@ -377,13 +377,13 @@ export default function IndentDocumentsView({
             return (
               <div
                 key={doc.id}
-                className="p-3.5 bg-white rounded-xl border border-slate-200 hover:border-teal-300 shadow-sm hover:shadow transition-all space-y-2.5"
+                className="p-3.5 bg-white rounded-xl border border-slate-200 hover:border-[#9DB8F1] shadow-sm hover:shadow transition-all space-y-2.5"
               >
                 {/* Row 1: Document Title, Category, Version & Status */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5 flex-1">
                     {/* PDF/Doc icon */}
-                    <div className="w-8 h-8 rounded-lg bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0 font-mono text-[10px] font-bold">
+                    <div className="w-8 h-8 rounded-lg bg-[#F3F7FE] border border-[#E4ECFD] flex items-center justify-center text-[#2159E2] shrink-0 font-mono text-[10px] font-bold">
                       PDF
                     </div>
 
@@ -413,7 +413,7 @@ export default function IndentDocumentsView({
                     <select
                       value={doc.status || 'Up to Date'}
                       onChange={e => handleStatusChange(doc.id, e.target.value)}
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border cursor-pointer focus:outline-none focus:ring-1 focus:ring-teal-500 transition-colors ${
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#2159E2] transition-colors ${
                         isUpToDate
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                           : isUpdateNeeded
@@ -481,10 +481,10 @@ export default function IndentDocumentsView({
                     <button
                       type="button"
                       onClick={() => handleStartReplace(doc)}
-                      className="px-2 py-1 text-[11px] font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-md transition-colors flex items-center gap-1"
+                      className="px-2 py-1 text-[11px] font-medium text-[#2159E2] bg-[#F3F7FE] hover:bg-[#E4ECFD] border border-[#C8D8F8] rounded-md transition-colors flex items-center gap-1"
                       title="Upload newer version"
                     >
-                      <svg className="w-3 h-3 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-3 h-3 text-[#2159E2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
                       <span>Update / Replace</span>
@@ -530,7 +530,7 @@ export default function IndentDocumentsView({
         <button
           type="button"
           onClick={handleStartUpload}
-          className="text-teal-700 font-bold hover:underline"
+          className="text-[#2159E2] font-bold hover:underline"
         >
           + Add Another
         </button>
@@ -543,7 +543,7 @@ export default function IndentDocumentsView({
             {/* Preview Header */}
             <div className="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-bold text-xs flex items-center justify-center border border-teal-200 shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#F3F7FE] text-[#2159E2] font-bold text-xs flex items-center justify-center border border-[#C8D8F8] shrink-0">
                   {isImageFile(previewDoc) ? 'IMG' : 'PDF'}
                 </div>
                 <div className="min-w-0">
@@ -555,7 +555,7 @@ export default function IndentDocumentsView({
                     {previewDoc.category && (
                       <>
                         <span>•</span>
-                        <span className="text-teal-700 font-medium font-sans">{previewDoc.category}</span>
+                        <span className="text-[#2159E2] font-medium font-sans">{previewDoc.category}</span>
                       </>
                     )}
                   </div>
@@ -642,7 +642,7 @@ export default function IndentDocumentsView({
                     setPreviewDoc(null);
                     handleStartReplace(toReplace);
                   }}
-                  className="px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer mr-1"
+                  className="px-3 py-1.5 text-xs font-semibold text-[#2159E2] hover:bg-[#F3F7FE] rounded-lg transition-colors cursor-pointer mr-1"
                 >
                   Upload Revision
                 </button>

@@ -25,6 +25,7 @@ import useOutsideClick from "../../../CustomHooks/handleOutsideClick";
 import { useGetUserByIdQuery } from "../../../redux/services/UsersMasterService";
 import { useDispatch } from "react-redux";
 import { push } from "../../../redux/features/opentabs";
+import { LayoutDashboard } from "lucide-react";
 
 const BASE_URL = process.env.REACT_APP_SERVER_URL;
 
@@ -208,11 +209,20 @@ const AppHeader = ({ setIsGlobalOpen, }) => {
             src={logo}
             alt="" />
         </div>
+        <button
+          type="button"
+          className="ml-6 mr-4 flex shrink-0 items-center gap-1.5 text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors"
+          onClick={() => dispatch(push({ id: 1000001, name: "BIDDING", params: { resetAt: Date.now() } }))}
+        >
+          <LayoutDashboard size={16} />
+          <span>Dashboard</span>
+        </button>
         <div className="nav-item flex-grow ">
           <div
             className={`flex items-center mt-4 lg:inline-block lg:mt-0  mr-4 ${navBatItemsStyle}`}
           >
-            <MultiLevelDropDown heading={"Masters"} groups={mastersGroup} pages={masters} />
+            <MultiLevelDropDown heading={"Masters"} groups={mastersGroup} pages={masters} widthClass={"240px"}
+            />
           </div>
           <div
             className={`flex items-center mt-4 lg:inline-block lg:mt-0  mr-4 ${navBatItemsStyle}`}

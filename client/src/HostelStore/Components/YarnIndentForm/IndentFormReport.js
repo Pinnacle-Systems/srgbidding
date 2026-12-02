@@ -440,7 +440,7 @@ const IndentFormReport = ({
                                       </button>
                                     </Tooltip>
                                   )}
-                                  {onEdit && (
+                                  {onEdit && dataObj?.approvalStatus?.status !== "APPROVED" && (
                                     <Tooltip title="Edit" arrow>
                                       <button
                                         className="text-green-600 gap-1 px-1   bg-green-50 rounded"
@@ -457,7 +457,7 @@ const IndentFormReport = ({
                                       </button>
                                     </Tooltip>
                                   )}
-                                  {onDelete && (
+                                  {onDelete && dataObj?.approvalStatus?.status !== "APPROVED" && (
                                     <Tooltip
                                       title="Delete"
                                       arrow

@@ -19,6 +19,7 @@ import {
   buildIncludeForModule,
   approveRecord,
   rejectRecord,
+  isRecordApproved,
 } from "../utils/approvalHelper.js";
 
 const REFERENCE_PAGE = "GENERAL INDENT FORM";
@@ -313,10 +314,15 @@ async function getOne(id) {
     allowedActions = [];
   }
 
+  // Fully approved records are locked: no edit / submit / discard
+  const isApproved = await isRecordApproved(REFERENCE_PAGE, data.id);
+  if (isApproved) allowedActions = [];
+
   return {
     statusCode: 0,
     data: {
       ...data,
+      isApproved,
       allowedActions,
       childRecord: false,
     },
@@ -483,6 +489,10 @@ function findRemovedItemsGoods(dataFound, indentItems) {
 
 // ── UPDATE ────────────────────────────────────────────────────────────────────
 async function update(id, body, files) {
+  if (await isRecordApproved(REFERENCE_PAGE, id)) {
+    return { statusCode: 1, message: "This record is approved and can no longer be edited." };
+  }
+
   const {
     userId,
     branchId,
@@ -606,6 +616,10 @@ async function updateinwardItems(tx, indentItems, indentRecord) {
 
 // ── REMOVE ────────────────────────────────────────────────────────────────────
 async function remove(id) {
+  if (await isRecordApproved(REFERENCE_PAGE, id)) {
+    return { statusCode: 1, message: "This record is approved and can no longer be deleted." };
+  }
+
   const data = await prisma.Indent.delete({
     where: {
       id: parseInt(id),

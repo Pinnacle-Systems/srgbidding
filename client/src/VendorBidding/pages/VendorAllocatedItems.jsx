@@ -23,6 +23,7 @@ export default function VendorAllocatedItems() {
 
   // Form View State: when an item is selected, we switch from list view to full quotation form
   const [selectedItemForForm, setSelectedItemForForm] = useState(null);
+  const [isReadOnlyForm, setIsReadOnlyForm] = useState(false);
 
   // Filters & Search
   const [searchTerm, setSearchTerm] = useState("");
@@ -76,11 +77,12 @@ export default function VendorAllocatedItems() {
     });
   }, [items, selectedCategory, statusFilter, searchTerm]);
 
-  // If vendor selected an item to edit / quote, render the full Quotation Form
+  // If vendor selected an item to view / edit, render the full Quotation Form
   if (selectedItemForForm) {
     return (
       <VendorQuotationForm
         item={selectedItemForForm}
+        readOnly={isReadOnlyForm}
         onBack={() => setSelectedItemForForm(null)}
         onSaved={() => {
           setSelectedItemForForm(null);
@@ -274,37 +276,35 @@ export default function VendorAllocatedItems() {
             </p>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <table className="min-w-full divide-y divide-slate-200 text-left">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200 text-left whitespace-nowrap">
               <thead className="bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 <tr>
-                  <th scope="col" className="px-5 py-3.5 w-16">
+                  <th scope="col" className="px-4 py-3 w-12">
                     S.No
                   </th>
-                  <th scope="col" className="px-5 py-3.5">
+                  <th scope="col" className="px-4 py-3">
                     Bid Reference
                   </th>
-                  <th scope="col" className="px-5 py-3.5">
+                  <th scope="col" className="px-4 py-3">
                     Material Item
                   </th>
-                  <th scope="col" className="px-5 py-3.5">
+                  <th scope="col" className="px-4 py-3">
                     Required Qty
                   </th>
-                  <th scope="col" className="px-5 py-3.5">
+                  <th scope="col" className="px-4 py-3">
                     Deadline
                   </th>
-                  <th scope="col" className="px-5 py-3.5">
+                  <th scope="col" className="px-4 py-3">
                     Attachments
                   </th>
-                  <th scope="col" className="px-5 py-3.5 text-right">
+                  <th scope="col" className="px-4 py-3 text-right">
                     Actions
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
                 {filteredItems.map((item, idx) => {
-                  const isQuoted =
-                    item.quotedPrice !== null && item.quotedPrice !== undefined;
                   const buyerDocCount = (item.buyerDocuments || []).length;
                   const uploadCount = (item.vendorUploads || []).filter(
                     (u) => u.filePath || u.fileName,
@@ -316,51 +316,52 @@ export default function VendorAllocatedItems() {
                       className="hover:bg-slate-50/80 transition-colors group"
                     >
                       {/* S.No */}
-                      <td className="px-5 py-4 text-slate-400 font-medium">
+                      <td className="px-4 py-2.5 text-slate-400 font-medium">
                         {idx + 1}
                       </td>
 
                       {/* Bid Reference */}
-                      <td className="px-5 py-4">
-                        <span className="font-mono text-xs px-2.5 py-1 bg-blue-50 border border-blue-200 rounded-md font-bold text-blue-800 shadow-sm inline-block">
-                          {item.bidNo ||
-                            `BID-${item.bidId || item.biddingIndentId}`}
-                        </span>
-                        {item.bidName && (
-                          <span className="block text-[11px] text-slate-400 mt-0.5 truncate max-w-[160px]">
-                            {item.bidName}
+                      <td className="px-4 py-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs px-2 py-0.5 bg-blue-50 border border-blue-200 rounded-md font-bold text-blue-800 shadow-sm">
+                            {item.bidNo ||
+                              `BID-${item.bidId || item.biddingIndentId}`}
                           </span>
-                        )}
+                          {item.bidName && (
+                            <span
+                              className="text-[11px] text-slate-500 truncate max-w-[160px]"
+                              title={item.bidName}
+                            >
+                              {item.bidName}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       {/* Material Item & Category */}
-                      <td className="px-5 py-4">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs flex-shrink-0">
+                      <td className="px-4 py-2.5">
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 h-6 rounded-md bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold text-[10px] flex-shrink-0">
                             {(item.itemName || "IT").slice(0, 2).toUpperCase()}
                           </div>
-                          <div>
-                            <div className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                              {item.itemName}
-                            </div>
-                            <div className="flex items-center space-x-1.5 mt-0.5">
-                              {item.category && (
-                                <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-slate-100 text-slate-600">
-                                  {item.category}
-                                </span>
-                              )}
-                              {buyerDocCount > 0 && (
-                                <span className="inline-flex items-center text-[10px] text-blue-600 font-medium">
-                                  • {buyerDocCount} TDS
-                                </span>
-                              )}
-                            </div>
-                          </div>
+                          <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                            {item.itemName}
+                          </span>
+                          {item.category && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">
+                              {item.category}
+                            </span>
+                          )}
+                          {buyerDocCount > 0 && (
+                            <span className="inline-flex items-center text-[10px] text-blue-600 font-medium">
+                              • {buyerDocCount} TDS
+                            </span>
+                          )}
                         </div>
                       </td>
 
                       {/* Required Qty & UOM */}
-                      <td className="px-5 py-4 font-bold text-slate-900">
+                      <td className="px-4 py-2.5 font-bold text-slate-900">
                         {item.qty}{" "}
                         <span className="text-xs font-semibold text-slate-500">
                           {item.uom || "Units"}
@@ -368,9 +369,9 @@ export default function VendorAllocatedItems() {
                       </td>
 
                       {/* Deadline */}
-                      <td className="px-5 py-4">
-                        <div>
-                          <div className="text-slate-700 font-medium">
+                      <td className="px-4 py-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-slate-700 font-medium">
                             {item.deadlines?.submission
                               ? new Date(
                                   item.deadlines.submission,
@@ -380,51 +381,82 @@ export default function VendorAllocatedItems() {
                                   year: "numeric",
                                 })
                               : "N/A"}
-                          </div>
-                          <div className="mt-0.5">
-                            {getDeadlineBadge(item.deadlines?.submission)}
-                          </div>
+                          </span>
+                          {getDeadlineBadge(item.deadlines?.submission)}
                         </div>
                       </td>
 
                       {/* Attachments Status */}
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-2.5">
                         {uploadCount > 0 ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-bold text-xs">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-bold text-xs">
                             ✓ {uploadCount} Attachment{uploadCount > 1 ? "s" : ""}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 font-semibold text-xs">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 font-semibold text-xs">
                             ● Pending Upload
                           </span>
                         )}
                       </td>
 
-                      {/* Actions: Button opens the Attachment Form */}
-                      <td className="px-5 py-4 text-right">
-                        <button
-                          onClick={() => setSelectedItemForForm(item)}
-                          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors inline-flex items-center space-x-1.5 ${
-                            uploadCount > 0
-                              ? "bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50"
-                              : "bg-emerald-600 hover:bg-emerald-700 text-white"
-                          }`}
-                        >
-                          <svg
-                            className="w-3.5 h-3.5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                      {/* Actions: View & Edit */}
+                      <td className="px-4 py-2.5 text-right">
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsReadOnlyForm(true);
+                              setSelectedItemForForm(item);
+                            }}
+                            title="View Details & Attachments"
+                            className="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors inline-flex items-center gap-1"
                           >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
-                            />
-                          </svg>
-                          <span>{uploadCount > 0 ? "Manage Attachments" : "Upload Attachments"}</span>
-                        </button>
+                            <svg
+                              className="w-3.5 h-3.5 text-slate-500"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                              />
+                            </svg>
+                            <span>View</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsReadOnlyForm(false);
+                              setSelectedItemForForm(item);
+                            }}
+                            title="Edit & Upload Attachments"
+                            className="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors inline-flex items-center gap-1"
+                          >
+                            <svg
+                              className="w-3.5 h-3.5"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                              />
+                            </svg>
+                            <span>Edit</span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );

@@ -3,7 +3,7 @@ import Swal from "sweetalert2";
 import { getImageUrlPath } from "../../Constants";
 import { useUploadVendorDocumentMutation } from "../../redux/uniformService/BiddingService";
 
-export default function VendorQuotationForm({ item, onBack, onSaved }) {
+export default function VendorQuotationForm({ item, readOnly = false, onBack, onSaved }) {
   const [uploadDoc, { isLoading: isUploadingDoc }] = useUploadVendorDocumentMutation();
 
   const {
@@ -390,32 +390,34 @@ export default function VendorQuotationForm({ item, onBack, onSaved }) {
             </div>
 
             {/* Action Buttons: Add Row & Choose Multiple Files */}
-            <div className="flex items-center space-x-1.5">
-              <button
-                type="button"
-                onClick={handleAddNewRow}
-                className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors"
-              >
-                <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Add Row</span>
-              </button>
+            {!readOnly && (
+              <div className="flex items-center space-x-1.5">
+                <button
+                  type="button"
+                  onClick={handleAddNewRow}
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors"
+                >
+                  <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Add Row</span>
+                </button>
 
-              <label className="cursor-pointer inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors">
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
-                <span>Choose Files (Multiple)</span>
-                <input
-                  type="file"
-                  multiple
-                  accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt,.csv"
-                  onChange={handleMultipleFilesSelected}
-                  className="hidden"
-                />
-              </label>
-            </div>
+                <label className="cursor-pointer inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span>Choose Files (Multiple)</span>
+                  <input
+                    type="file"
+                    multiple
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt,.csv"
+                    onChange={handleMultipleFilesSelected}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            )}
           </div>
 
           {/* Unified Attachments Table */}
@@ -429,15 +431,17 @@ export default function VendorQuotationForm({ item, onBack, onSaved }) {
                 <p className="text-[11px] text-slate-400 mt-0.5 max-w-md mx-auto">
                   Click <strong>"Add Row"</strong> to add an attachment row, or click <strong>"Choose Files (Multiple)"</strong> to select and attach multiple files at once.
                 </p>
-                <div className="mt-3 flex items-center justify-center space-x-2">
-                  <button
-                    type="button"
-                    onClick={handleAddNewRow}
-                    className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                  >
-                    <span>+ Add New Row</span>
-                  </button>
-                </div>
+                {!readOnly && (
+                  <div className="mt-3 flex items-center justify-center space-x-2">
+                    <button
+                      type="button"
+                      onClick={handleAddNewRow}
+                      className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <span>+ Add New Row</span>
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="border border-slate-200 rounded-lg overflow-x-auto shadow-xs">
@@ -638,16 +642,20 @@ export default function VendorQuotationForm({ item, onBack, onSaved }) {
 
             {/* Bottom Controls */}
             <div className="mt-3 pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={handleAddNewRow}
-                className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors shadow-xs"
-              >
-                <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Add Row</span>
-              </button>
+              {!readOnly ? (
+                <button
+                  type="button"
+                  onClick={handleAddNewRow}
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors shadow-xs"
+                >
+                  <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Add Row</span>
+                </button>
+              ) : (
+                <div />
+              )}
 
               <div className="flex items-center space-x-2">
                 <button
@@ -658,28 +666,30 @@ export default function VendorQuotationForm({ item, onBack, onSaved }) {
                 >
                   Back to List
                 </button>
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  disabled={isUploadingDoc || unsavedValidCount === 0}
-                  className="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs flex items-center space-x-1.5 transition-colors disabled:opacity-50"
-                >
-                  {isUploadingDoc ? (
-                    <>
-                      <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Saving...</span>
-                    </>
-                  ) : (
-                    <>
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>
-                        Save {unsavedValidCount > 0 ? `(${unsavedValidCount})` : ""}
-                      </span>
-                    </>
-                  )}
-                </button>
+                {!readOnly && (
+                  <button
+                    type="button"
+                    onClick={handleSave}
+                    disabled={isUploadingDoc || unsavedValidCount === 0}
+                    className="px-4 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs flex items-center space-x-1.5 transition-colors disabled:opacity-50"
+                  >
+                    {isUploadingDoc ? (
+                      <>
+                        <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>Saving...</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>
+                          Save {unsavedValidCount > 0 ? `(${unsavedValidCount})` : ""}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
           </div>

@@ -44,6 +44,21 @@ const formatDeadline = (dateStr) => {
   }
 };
 
+// "01 Dec 2026, 14:30" (date + time the bid was created)
+const formatCreated = (dateStr) => {
+  if (!dateStr) return "-";
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return "-";
+  return d.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+};
+
 const getBidStats = (bid) => {
   const lots = bid.BiddingLots || [];
   const indents = lots.flatMap((l) => l.BiddingIndent || []);
@@ -334,6 +349,7 @@ export default function Bids({ setCurrentView, setEditingBidId, onOpenCommunicat
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5 w-12 text-center">#</th>
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5">Bid Code</th>
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5">Title</th>
+                <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5 whitespace-nowrap">Created On</th>
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5">Status</th>
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5">Lots &amp; Indents</th>
                 <th scope="col" className="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 px-4 py-2.5">Vendors</th>
@@ -362,6 +378,8 @@ export default function Bids({ setCurrentView, setEditingBidId, onOpenCommunicat
                         {bid.name || "Untitled Bid"}
                       </div>
                     </td>
+
+                    <td className="px-4 py-1.5 whitespace-nowrap text-slate-700 tabular-nums">{formatCreated(bid.createdAt)}</td>
 
                     <td className="px-4 py-1.5">
                       <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getStatusColor(bid.status)}`}>
@@ -455,13 +473,13 @@ export default function Bids({ setCurrentView, setEditingBidId, onOpenCommunicat
 
               {isLoading && (
                 <tr>
-                  <td colSpan="9" className="px-6 py-12 text-center text-slate-500">Loading bids…</td>
+                  <td colSpan="10" className="px-6 py-12 text-center text-slate-500">Loading bids…</td>
                 </tr>
               )}
 
               {!isLoading && totalItems === 0 && (
                 <tr>
-                  <td colSpan="9" className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan="10" className="px-6 py-12 text-center text-slate-500">
                     <svg className="w-10 h-10 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>

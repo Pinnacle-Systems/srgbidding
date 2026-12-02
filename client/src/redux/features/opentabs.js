@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// BIDDING (dashboard) is always the default tab on first render
 const initialState = {
-  tabs: [],
+  tabs: [{ name: "BIDDING", active: true }],
 };
 
 export const openTabs = createSlice({
@@ -47,6 +48,8 @@ export const openTabs = createSlice({
       localStorage.setItem("openTabs", JSON.stringify(state.tabs));
     },
     remove: (state, action) => {
+      // BIDDING (dashboard) tab can never be closed
+      if (action.payload.name?.toUpperCase() === "BIDDING") return;
       const existingIndex = state.tabs.findIndex(
         (item) => item.name === action.payload.name,
       );

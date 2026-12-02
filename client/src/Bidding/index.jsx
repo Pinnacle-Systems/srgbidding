@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
 import {
   useBiddingAuth,
   BiddingAuthProvider,
@@ -19,7 +20,15 @@ function BiddingAppContent() {
   const [editingBidId, setEditingBidId] = useState(null);
   const [selectedBidIdForComms, setSelectedBidIdForComms] = useState(null);
   const { role } = useBiddingAuth();
-  console.log(role, "role");
+
+  // Header "Dashboard" button pushes the BIDDING tab with a fresh resetAt -> always land on the dashboard view
+  const resetAt = useSelector(
+    (state) =>
+      state.openTabs.tabs.find((t) => t.name?.toUpperCase() === "BIDDING")?.params?.resetAt,
+  );
+  useEffect(() => {
+    if (resetAt) setCurrentView("dashboard");
+  }, [resetAt]);
 
   const renderView = () => {
     if (role === "Admin") {

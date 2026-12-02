@@ -159,7 +159,8 @@ async function getOne(id) {
 }
 
 async function getIndentItems(req) {
-  const { status, excludeStatus } = req?.query || {};
+  const { status, excludeStatus, bidId, branchId } = req?.query || {};
+  const currentBidId = parseInt(bidId, 10);
 
   const indentWhere = {};
   if (status) {
@@ -177,6 +178,16 @@ async function getIndentItems(req) {
     // where: {
     //   Indent: indentWhere,
     // },
+    where: {
+      // Once an indent item is used in any bid (draft or published) it is never listed again.
+      // It returns only when that bid is deleted or the item is removed from its lot.
+      // The bid being edited (bidId) keeps showing its own items.
+      BiddingIndent: {
+        none: Number.isNaN(currentBidId)
+          ? {}
+          : { BiddingLots: { biddingId: { not: currentBidId } } },
+      },
+    },
     include: {
       Indent: {
         select: {
@@ -204,7 +215,55 @@ async function getIndentItems(req) {
     },
   });
   if (!data) return NoRecordFound("Purchase Inward");
-  return { statusCode: 0, data };
+
+  // Bidding only sees approved indents. For an indent form that has an approval flow configured,
+  // the indent must be fully APPROVED (approval log). Forms with no approval flow are not filtered.
+  const approvedData = await keepApprovedIndentItems(data, branchId);
+  return { statusCode: 0, data: approvedData };
+}
+
+// indentType stored on Indent -> the approval module (page) name of that indent form
+const INDENT_FORM_PAGES = {
+  YARN: "YARN INDENT FORM",
+  FABRIC: "FABRIC INDENT FORM",
+  "DYES & CHEMICALS": "DYES & CHEMICALS INDENT FORM",
+  GENERAL: "GENERAL INDENT FORM",
+  "MACHINE & SPARE": "MACHINE & SPARE INDENT FORM",
+  INTERNAL: "INTERNAL INDENT FORM",
+};
+
+async function keepApprovedIndentItems(items, branchId) {
+  if (!Array.isArray(items) || items.length === 0) return items;
+
+  const typeOf = (item) => String(item.Indent?.indentType || "").trim().toUpperCase();
+  const types = [...new Set(items.map(typeOf))];
+
+  // Which of the indent forms involved have an approval flow switched on for this branch?
+  const approvalPages = {};
+  for (const type of types) {
+    const page = INDENT_FORM_PAGES[type];
+    if (!page) continue;
+    const { hasApproval } = await getModuleApprovalSetup(page, branchId);
+    if (hasApproval) approvalPages[type] = page;
+  }
+  if (Object.keys(approvalPages).length === 0) return items;
+
+  const gatedItems = items.filter((i) => approvalPages[typeOf(i)]);
+  const logs = await prisma.approvalLog.findMany({
+    where: {
+      status: "APPROVED",
+      referencePage: { in: Object.values(approvalPages) },
+      referenceId: { in: [...new Set(gatedItems.map((i) => i.Indent?.id).filter(Boolean))] },
+    },
+    select: { referencePage: true, referenceId: true },
+  });
+  const approved = new Set(logs.map((l) => `${l.referencePage}:${l.referenceId}`));
+
+  return items.filter((item) => {
+    const page = approvalPages[typeOf(item)];
+    if (!page) return true; // no approval flow on this indent form
+    return approved.has(`${page}:${item.Indent?.id}`);
+  });
 }
 
 // ── CREATE ────────────────────────────────────────────────────────────────────
@@ -937,4 +996,4 @@ async function cancel(id, body) {
   return { statusCode: 0, data };
 }
 
-export { submit, approve, reject, returnIndent, cancel, getIndentItems };
+export { submit, approve, reject, returnIndent, cancel, getIndentItems, keepApprovedIndentItems };

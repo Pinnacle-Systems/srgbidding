@@ -81,7 +81,7 @@ export default function VendorBidsList({ onOpenWorkspace, currentVendorName = 'K
 
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
-      
+
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -124,11 +124,10 @@ export default function VendorBidsList({ onOpenWorkspace, currentVendorName = 'K
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                activeTab === tab
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeTab === tab
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
+                }`}
             >
               {tab}
             </button>
@@ -214,7 +213,7 @@ export default function VendorBidsList({ onOpenWorkspace, currentVendorName = 'K
                         <span className="font-mono text-[11px] font-bold text-slate-700">
                           {indent.lot} &gt; {indent.indentDocId}
                         </span>
-                        
+
                         {/* Status Chip */}
                         {indent.status === 'Upload Needed' ? (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">

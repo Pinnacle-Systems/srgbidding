@@ -17,7 +17,7 @@ export default function DyesTable({
   partyList,
 }) {
   const headerClasses =
-    "px-2 py-1.5 text-left text-[11px] font-bold text-white  tracking-wider border border-gray-300";
+    "px-2 py-1.5 text-left text-[11px] font-bold text-white tracking-wider border border-gray-300";
   const cellClasses = "px-0.5 py-0 border border-gray-300 relative";
   const inputClasses =
     "w-full h-5 border border-transparent bg-transparent px-2 text-[10px] text-gray-800 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded transition-all disabled:bg-slate-50 disabled:text-gray-500 disabled:cursor-not-allowed placeholder:text-gray-400";
@@ -46,7 +46,7 @@ export default function DyesTable({
       >
         <div className="h-full overflow-x-auto overflow-y-auto custom-scrollbar">
           <table className="w-full border-collapse bg-white">
-            <thead className="bg-[#5147B8] sticky top-0 z-10 ">
+            <thead className="bg-[#3459E9] sticky top-0 z-10 text-white">
               <tr>
                 <th className={`${headerClasses} w-10 text-center`}>S.no</th>
                 <th className={`${headerClasses} w-32 text-center`}>Item NO</th>
@@ -153,8 +153,8 @@ export default function DyesTable({
                         value={row?.IndentItemVendors || []}
                         options={dropDownListObject(
                           id
-                            ? partyList?.data
-                            : partyList?.data?.filter((i) => i.active) || [],
+                            ? partyList?.data?.filter((i) => i.isSupplier) || []
+                            : partyList?.data?.filter((i) => i.active && i.isSupplier) || [],
                           "name",
                           "id",
                         )}
@@ -237,7 +237,7 @@ export default function DyesTable({
                 );
               })}
             </tbody>
-            <tfoot className="sticky bottom-0  z-10 bg-[#E1E7FC] h-[4px] ">
+            <tfoot className="sticky bottom-0 z-10 bg-[#BFD2FA] text-[#143A99]">
               <tr>
                 <td
                   colSpan={2}

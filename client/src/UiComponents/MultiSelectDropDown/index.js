@@ -4,7 +4,7 @@ import secureLocalStorage from "react-secure-storage";
 import { push } from "../../redux/features/opentabs";
 
 export default function
-    MultiLevelDropDown({ heading, pages, groups }) {
+    MultiLevelDropDown({ heading, pages, groups, widthClass }) {
     const style = `/* since nested groupes are not supported we have to use 
     regular css for the nested dropdowns 
  */
@@ -45,8 +45,7 @@ export default function
                         </svg>
                     </span>
                 </button>
-                <ul
-                    className=" bg-blue-50 text-black border border-blue-300 drop-shadow-2xl rounded-lg transform scale-0 group-hover:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-[128px] p-3">
+                <ul className={`bg-blue-50 text-black border border-blue-300 drop-shadow-2xl rounded-lg transform scale-0 group-hover:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-[${widthClass ? widthClass : "140px"}] p-2`}>
                     {groups.map(group =>
                         <li key={group?.id} className="rounded-md relative">
                             <button

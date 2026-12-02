@@ -44,7 +44,7 @@ const IndentForm = ({
   onClose,
   id,
   setId,
-  readOnly,
+  readOnly: readOnlyProp,
   setReadOnly,
   hsnList,
   fromPoId,
@@ -68,6 +68,9 @@ const IndentForm = ({
   const [estimatedValue, setEstimatedValue] = useState("");
   const [status, setStatus] = useState("DRAFT");
   const [allowedActions, setAllowedActions] = useState([]);
+  // An approved record is locked: the whole form becomes read-only (view mode)
+  const [isApproved, setIsApproved] = useState(false);
+  const readOnly = readOnlyProp || isApproved;
   const [rowVersion, setRowVersion] = useState(1);
 
   const [departmentId, setDepartmentId] = useState("");
@@ -147,6 +150,7 @@ const IndentForm = ({
       setEstimatedValue(data?.estimatedValue || "");
       setStatus(data?.status || "DRAFT");
       setAllowedActions(data?.allowedActions || []);
+      setIsApproved(Boolean(data?.isApproved));
       setRowVersion(data?.rowVersion || 1);
 
       setPriority(data?.priority || "");
@@ -646,6 +650,7 @@ const IndentForm = ({
               />
               <SearchableTableCellSelect
                 name="Priority"
+                readOnly={readOnly}
                 options={requestPriority}
                 value={priority}
                 setValue={setPriority}

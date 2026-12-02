@@ -267,7 +267,7 @@ export default function IndentSelection({
 
     const columns = TYPE_COLUMNS[activeCategory] || TYPE_COLUMNS.All;
     const activeTab = TABS.find(t => t.id === activeCategory) || ALL_TAB;
-    const checkboxCls = 'w-3.5 h-3.5 accent-teal-700 cursor-pointer';
+    const checkboxCls = 'w-3.5 h-3.5 accent-[#2159E2] cursor-pointer';
 
     return (
         <div className="flex flex-col h-full bg-white text-slate-800 rounded-lg overflow-hidden">
@@ -275,7 +275,7 @@ export default function IndentSelection({
             <div className="pl-4 pr-10 py-2.5 border-b border-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h2 className="text-base font-semibold text-slate-900">Select indent items</h2>
                 {title && (
-                    <span className="text-xs font-semibold px-2.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 leading-5">
+                    <span className="text-xs font-semibold px-2.5 rounded-full bg-[#F3F7FE] text-[#1A47B8] border border-[#C8D8F8] leading-5">
                         {title}
                     </span>
                 )}
@@ -303,13 +303,13 @@ export default function IndentSelection({
                                     setSearchTerm('');
                                 }}
                                 className={`px-3 pt-2.5 pb-2 text-xs border-b-2 transition-colors flex items-center gap-1.5 ${isActive
-                                    ? 'border-teal-700 text-teal-800 font-semibold'
+                                    ? 'border-[#2159E2] text-[#1A47B8] font-semibold'
                                     : 'border-transparent text-slate-600 font-medium hover:text-slate-900'
                                     }`}
                             >
                                 <span>{tab.label}</span>
                                 <span
-                                    className={`min-w-[34px] px-1.5 rounded-full text-center text-[11px] font-medium ${isActive ? 'bg-teal-100 text-teal-800' : 'bg-slate-200 text-slate-700'
+                                    className={`min-w-[34px] px-1.5 rounded-full text-center text-[11px] font-medium ${isActive ? 'bg-[#E4ECFD] text-[#1A47B8]' : 'bg-slate-200 text-slate-700'
                                         }`}
                                 >
                                     {selectedCount}/{itemsInTab.length}
@@ -327,7 +327,7 @@ export default function IndentSelection({
                             onChange={e => setSearchTerm(e.target.value)}
                             placeholder="Search indent no, item, department"
                             aria-label="Search indents"
-                            className="w-64 h-8 pl-8 pr-7 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-700 transition-colors"
+                            className="w-64 h-8 pl-8 pr-7 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#C8D8F8] focus:border-[#2159E2] transition-colors"
                         />
                         <svg
                             className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2"
@@ -355,7 +355,7 @@ export default function IndentSelection({
                         <select
                             value={selectedDept}
                             onChange={e => setSelectedDept(e.target.value)}
-                            className="h-8 bg-white border border-slate-300 text-slate-700 text-xs rounded-lg px-2 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-700"
+                            className="h-8 bg-white border border-slate-300 text-slate-700 text-xs rounded-lg px-2 focus:outline-none focus:ring-2 focus:ring-[#C8D8F8] focus:border-[#2159E2]"
                         >
                             {departments.map(dept => (
                                 <option key={dept} value={dept}>
@@ -418,10 +418,10 @@ export default function IndentSelection({
                                         key={item.id}
                                         onClick={() => handleToggleItem(item.id)}
                                         className={`cursor-pointer border-b border-slate-100 transition-colors ${isSelected
-                                            ? 'bg-teal-50 hover:bg-teal-100/70'
+                                            ? 'bg-[#F3F7FE] hover:bg-[#E4ECFD]/70'
                                             : idx % 2
-                                                ? 'bg-slate-50/70 hover:bg-teal-50/60'
-                                                : 'bg-white hover:bg-teal-50/60'
+                                                ? 'bg-slate-50/70 hover:bg-[#F3F7FE]/60'
+                                                : 'bg-white hover:bg-[#F3F7FE]/60'
                                             }`}
                                     >
                                         <td className={`${cellBase} text-center`} onClick={e => e.stopPropagation()}>
@@ -506,7 +506,7 @@ export default function IndentSelection({
                         title={totalSelectedCount === 0 ? 'Select at least one indent' : undefined}
                         className={`h-8 px-4 rounded-lg text-xs font-semibold shadow-sm transition-colors ${totalSelectedCount === 0
                             ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                            : 'bg-teal-700 hover:bg-teal-800 text-white'
+                            : 'bg-[#2159E2] hover:bg-[#1A47B8] text-white'
                             }`}
                     >
                         {totalSelectedCount > 0 ? `Add ${totalSelectedCount} to bid` : 'Add to bid'}

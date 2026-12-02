@@ -428,6 +428,83 @@ const updateIndentsStatus = async (lotsList, newStatus, fallbackBidId = null, cl
   return uniqueIndentIds;
 };
 
+// An indent item can belong to only one bid. Returns a response object when any item in
+// lotsList is already held by a different bid (draft or published), otherwise null.
+// Deleting a bid (or removing the item from its lot and saving) releases the item again.
+const findIndentClash = async (lotsList, currentBidId = null, client = prisma) => {
+  const ids = [
+    ...new Set(
+      (Array.isArray(lotsList) ? lotsList : [])
+        .flatMap((lot) => lot.indents || lot.BiddingIndent || [])
+        .map((ind) => parseId(ind.indentItemId || (typeof ind.id === "number" ? ind.id : null)))
+        .filter((v) => v !== null)
+    ),
+  ];
+  if (ids.length === 0) return null;
+
+  const clashes = await client.BiddingIndent.findMany({
+    where: {
+      indentItemId: { in: ids },
+      ...(currentBidId ? { BiddingLots: { biddingId: { not: currentBidId } } } : {}),
+    },
+    select: {
+      indentItemId: true,
+      Indent: { select: { docId: true } },
+      BiddingLots: { select: { Bidding: { select: { docId: true } } } },
+    },
+  });
+  if (clashes.length === 0) return null;
+
+  const lines = clashes
+    .slice(0, 5)
+    .map((c) => `${c.Indent?.docId || `Item ${c.indentItemId}`} is already in bid ${c.BiddingLots?.Bidding?.docId || ""}`.trim());
+  const more = clashes.length > 5 ? ` (+${clashes.length - 5} more)` : "";
+  return {
+    statusCode: 1,
+    message: `Some indents are already used in another bid: ${lines.join("; ")}${more}. Remove them from this bid or delete the other bid first.`,
+  };
+};
+
+// Safety net for the picker rule: an indent that needs approval must be APPROVED before a bid can use it.
+// Items already saved in this same bid are left alone (their approval may have changed later).
+const findUnapprovedIndents = async (lotsList, currentBidId = null, branchId = null) => {
+  const ids = [
+    ...new Set(
+      (Array.isArray(lotsList) ? lotsList : [])
+        .flatMap((lot) => lot.indents || lot.BiddingIndent || [])
+        .map((ind) => parseId(ind.indentItemId || (typeof ind.id === "number" ? ind.id : null)))
+        .filter((v) => v !== null)
+    ),
+  ];
+  if (ids.length === 0) return null;
+
+  let alreadyInThisBid = new Set();
+  if (currentBidId) {
+    const existing = await prisma.BiddingIndent.findMany({
+      where: { indentItemId: { in: ids }, BiddingLots: { biddingId: currentBidId } },
+      select: { indentItemId: true },
+    });
+    alreadyInThisBid = new Set(existing.map((e) => e.indentItemId));
+  }
+  const toCheck = ids.filter((id) => !alreadyInThisBid.has(id));
+  if (toCheck.length === 0) return null;
+
+  const items = await prisma.IndentItems.findMany({
+    where: { id: { in: toCheck } },
+    select: { id: true, Indent: { select: { id: true, docId: true, indentType: true } } },
+  });
+  // Loaded on demand so bidding does not join the indent service's import cycle at startup
+  const { keepApprovedIndentItems } = await import("./internalIndent.service.js");
+  const approvedIds = new Set((await keepApprovedIndentItems(items, branchId)).map((i) => i.id));
+  const bad = items.filter((i) => !approvedIds.has(i.id));
+  if (bad.length === 0) return null;
+
+  return {
+    statusCode: 1,
+    message: `These indents are not approved yet: ${bad.map((b) => b.Indent?.docId || b.id).join(", ")}. Only approved indents can be added to a bid.`,
+  };
+};
+
 async function create(body, req) {
   const { finYearId, branchId, draftSave } = body;
 
@@ -460,6 +537,11 @@ async function create(body, req) {
   let finYearDate = await getFinYearStartTimeEndTime(finYearId);
   const shortCode = finYearDate ? getYearShortCodeForFinYear(finYearDate?.startDateStartTime, finYearDate?.endDateEndTime,) : "";
   let newDocId = await getNextDocId(branchId, shortCode, finYearDate?.startDateStartTime, finYearDate?.endDateEndTime, status,);
+
+  const clash = await findIndentClash(lotsList, null);
+  if (clash) return clash;
+  const notApproved = await findUnapprovedIndents(lotsList, null, branchId);
+  if (notApproved) return notApproved;
 
   // Wrap all database operations in an atomic transaction
   const data = await prisma.$transaction(async (tx) => {
@@ -643,6 +725,11 @@ async function update(id, body, req) {
   const parsedSubmissionDeadline = parseDate(submissionDeadline);
   const parsedQueryDeadline = parseDate(queryDeadline);
   const parsedClosingDate = parseDate(closingDate);
+
+  const clash = await findIndentClash(lotsList, bidId);
+  if (clash) return clash;
+  const notApproved = await findUnapprovedIndents(lotsList, bidId, body.branchId || dataFound.branchId);
+  if (notApproved) return notApproved;
 
   const data = await prisma.$transaction(async (tx) => {
     if (Array.isArray(lotsList)) {

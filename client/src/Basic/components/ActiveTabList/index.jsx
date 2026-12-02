@@ -611,9 +611,12 @@ const ActiveTabList = () => {
       style={{ backgroundColor: "#F1F1F0" }}
     >
       {!hideTopTabs && (
-        <div className="flex justify-between items-center shrink-0 px-2 py-1 bg-white border-b border-slate-200 relative z-30">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <ActiveTabsHeader />
+        // Same card look/spacing as MasterHeader so every tab's strip lines up
+        <div className="shrink-0 px-1.5 pt-1.5 pb-1.5 relative z-30">
+          <div className="w-full flex bg-white py-1 px-2 justify-between items-center rounded-md shadow-sm border border-gray-200">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <ActiveTabsHeader />
+            </div>
           </div>
         </div>
       )}

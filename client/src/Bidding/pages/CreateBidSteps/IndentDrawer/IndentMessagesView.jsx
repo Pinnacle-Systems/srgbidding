@@ -59,7 +59,7 @@ export default function IndentMessagesView({
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm shadow-sm leading-relaxed ${
                     isUser
-                      ? 'bg-teal-600 text-white rounded-br-none'
+                      ? 'bg-[#2159E2] text-white rounded-br-none'
                       : 'bg-white border border-slate-200 text-slate-800 rounded-bl-none'
                   }`}
                 >
@@ -86,7 +86,7 @@ export default function IndentMessagesView({
               }
             }}
             placeholder={`Message ${activeVendor?.name || activeVendor?.label || 'vendor'} about this indent or its documents...`}
-            className="w-full p-2.5 border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none"
+            className="w-full p-2.5 border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2159E2] focus:border-[#2159E2] resize-none"
           />
         </div>
 
@@ -96,7 +96,7 @@ export default function IndentMessagesView({
               type="checkbox"
               checked={sendToAll}
               onChange={e => setSendToAll(e.target.checked)}
-              className="w-4 h-4 rounded text-teal-600 border-slate-300 focus:ring-teal-500"
+              className="w-4 h-4 rounded text-[#2159E2] border-slate-300 focus:ring-[#2159E2]"
             />
             <span>Send to all {allVendors.length} vendors of this indent</span>
           </label>
@@ -106,7 +106,7 @@ export default function IndentMessagesView({
             disabled={!inputText.trim()}
             className={`px-5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm ${
               inputText.trim()
-                ? 'bg-teal-600 hover:bg-teal-700 text-white cursor-pointer'
+                ? 'bg-[#2159E2] hover:bg-[#2159E2] text-white cursor-pointer'
                 : 'bg-slate-100 text-slate-400 cursor-not-allowed'
             }`}
           >

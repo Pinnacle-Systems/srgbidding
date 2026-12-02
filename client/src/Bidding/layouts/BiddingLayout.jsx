@@ -12,7 +12,7 @@ export default function BiddingLayout({
   const isActive = (view) => currentView === view;
 
   return (
-    <div className="flex h-[calc(100vh-50px)] bg-slate-50 text-slate-900 font-sans">
+    <div className="flex h-full min-h-0 bg-slate-50 text-slate-900 font-sans">
       {/* Sidebar */}
       <aside
         className={`bg-slate-900 text-slate-300 flex flex-col shadow-xl z-10 transition-all duration-300 ${isSidebarOpen ? "w-[220px]" : "w-[72px]"}`}

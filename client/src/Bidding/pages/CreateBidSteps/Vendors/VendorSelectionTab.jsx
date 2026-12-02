@@ -12,13 +12,15 @@ export default function VendorSelectionTab({ bidData, setBidData, onSwitchTab })
     const list = Array.isArray(partyResponse?.data)
       ? partyResponse.data
       : (Array.isArray(partyResponse) ? partyResponse : []);
-    return list.map(p => ({
-      id: p.id,
-      name: p.name || p.partyName || `Vendor #${p.id}`,
-      phone: p.contactMobile || p.phone || '-',
-      city: p.city || p.address || 'India',
-      category: p.PartyCategory?.name || 'Supplier'
-    }));
+    return list
+      .filter(p => p.active !== false && p.isSupplier)
+      .map(p => ({
+        id: p.id,
+        name: p.name || p.partyName || `Vendor #${p.id}`,
+        phone: p.contactMobile || p.phone || '-',
+        city: p.city || p.address || 'India',
+        category: p.PartyCategory?.name || 'Supplier'
+      }));
   }, [partyResponse]);
 
   const [searchFilter, setSearchFilter] = useState('');

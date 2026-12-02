@@ -122,7 +122,7 @@ export default function Form() {
 
 
       {showForm ? (
-        <div className="h-[calc(100vh-5rem)] min-h-0 overflow-hidden">
+        <div className="h-full min-h-0 overflow-hidden">
           <IndentForm
             readOnly={readOnly}
             setReadOnly={setReadOnly}
@@ -153,7 +153,7 @@ export default function Form() {
         </div>
 
       ) : (
-        <div className="flex h-[calc(100vh-5rem)] min-h-0 flex-col bg-[#F5F6F8] ">
+        <div className="flex h-full min-h-0 flex-col bg-[#F5F6F8] ">
           <div className="flex shrink-0 flex-col items-start justify-between gap-x-4 rounded-tl-lg rounded-tr-lg   px-1 py-0.5 shadow-sm sm:flex-row sm:items-center border-b border-gray-300">
 
             <h1 className="text-lg font-bold text-gray-800 ">Yarn Indent Form

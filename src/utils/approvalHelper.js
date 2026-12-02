@@ -673,3 +673,16 @@ export function evaluateConfigs(activeConfigs, record) {
   // ✅ Use shared evaluator — same logic as getTriggeredConfig for consistency
   return valid.some((config) => evaluateConfigTrigger(config, record));
 }
+
+
+// True once the record has been fully approved. Approved records are locked:
+// the services refuse to edit or delete them.
+export async function isRecordApproved(referencePage, referenceId) {
+  const id = parseInt(referenceId);
+  if (Number.isNaN(id)) return false;
+  const log = await prisma.approvalLog.findFirst({
+    where: { referencePage, referenceId: id, status: "APPROVED" },
+    select: { id: true },
+  });
+  return Boolean(log);
+}

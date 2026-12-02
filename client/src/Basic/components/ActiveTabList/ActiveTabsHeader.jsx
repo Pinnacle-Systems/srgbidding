@@ -16,6 +16,9 @@ const OVERFLOW_BTN_WIDTH = 60;
 // Used only for the very first paint, before real tab widths are measured
 const FALLBACK_TAB_WIDTH = 170;
 
+// The BIDDING (dashboard) tab is permanent and cannot be closed
+const isProtectedTab = (name) => name?.toUpperCase() === "BIDDING";
+
 /**
  * One tab pill. Rendered twice: once visibly (interactive) and once inside a
  * hidden measuring layer (non-interactive) so we know each tab's REAL width.
@@ -41,18 +44,20 @@ const TabPill = ({
     <span className="tracking-wide uppercase whitespace-nowrap leading-none text-[11px]">
       {tab.name}
     </span>
-    <button
-      type="button"
-      tabIndex={interactive ? 0 : -1}
-      className={`w-4 h-4 p-0 rounded-full transition-all duration-150 flex items-center justify-center cursor-pointer text-[10px] leading-none ${isActive
-        ? "text-blue-200 hover:bg-white/20 hover:text-white"
-        : "text-slate-400 hover:bg-rose-500 hover:text-white"
-        }`}
-      onClick={interactive ? onClose : undefined}
-      title={interactive ? `Close ${tab.name}` : undefined}
-    >
-      {CLOSE_ICON}
-    </button>
+    {!isProtectedTab(tab.name) && (
+      <button
+        type="button"
+        tabIndex={interactive ? 0 : -1}
+        className={`w-4 h-4 p-0 rounded-full transition-all duration-150 flex items-center justify-center cursor-pointer text-[10px] leading-none ${isActive
+          ? "text-blue-200 hover:bg-white/20 hover:text-white"
+          : "text-slate-400 hover:bg-rose-500 hover:text-white"
+          }`}
+        onClick={interactive ? onClose : undefined}
+        title={interactive ? `Close ${tab.name}` : undefined}
+      >
+        {CLOSE_ICON}
+      </button>
+    )}
   </div>
 );
 
@@ -349,20 +354,22 @@ const ActiveTabsHeader = ({ className = "" }) => {
                         {tab.name}
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      className={`w-4 h-4 p-0 rounded-full transition flex items-center justify-center flex-shrink-0 text-[10px] ${tab.active
-                        ? "text-blue-200 hover:bg-white/20 hover:text-white"
-                        : "text-slate-400 hover:bg-rose-500 hover:text-white"
-                        }`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        dispatch(remove({ name: tab.name }));
-                      }}
-                      title={`Close ${tab.name}`}
-                    >
-                      {CLOSE_ICON}
-                    </button>
+                    {!isProtectedTab(tab.name) && (
+                      <button
+                        type="button"
+                        className={`w-4 h-4 p-0 rounded-full transition flex items-center justify-center flex-shrink-0 text-[10px] ${tab.active
+                          ? "text-blue-200 hover:bg-white/20 hover:text-white"
+                          : "text-slate-400 hover:bg-rose-500 hover:text-white"
+                          }`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          dispatch(remove({ name: tab.name }));
+                        }}
+                        title={`Close ${tab.name}`}
+                      >
+                        {CLOSE_ICON}
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
